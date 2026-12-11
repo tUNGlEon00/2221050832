@@ -65,6 +65,27 @@
                 case "xoataikhoan":
                     include("xoataikhoan.php");
                     break;    
+                case "capnhattaikhoan":
+                    include("capnhattaikhoan.php");
+                    break;
+                case "themmoitheloai":
+                    include("themmoitheloai.php");
+                    break;
+                case "xoatheloai":
+                    include("xoatheloai.php");
+                    break;
+                case "capnhattheloai":
+                    include("capnhattheloai.php");
+                    break;
+                case "themmoiphim":
+                    include("themmoiphim.php");
+                    break;
+                case "xoaphim":
+                    include("xoaphim.php");
+                    break;
+                case "capnhatphim":
+                    include("capnhatphim.php");
+                    break;        
                 case "dangxuat":
                     session_destroy();
                     header('location: dangnhap.php');

@@ -4,19 +4,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
-    <style>
+      <style>
         table{
             width: 100%;
         }
         tr,th,td{
             border: 1px solid black;
         }
+
         a{
-            text-decoration: none; 
+            text-decoration: none;
         }
 
         .xoa{
             color: red;
+        }
+
+        img{
+            width: 50%;
         }
     </style>
 </head>
@@ -32,53 +37,45 @@
             <th>Giới thiệu</th>
             <th>Đạo diễn</th>
             <th>Thể loại</th>
+            <th>Trailr</th>
+            <th>Poster</th>
+            <th>Chức năng</th>
         </tr>
         <?php
             include('connect.php');
-            // Lấy danh sách phim, tên đạo diễn và tên thể loại
-            $sql = "select 
-                        p.id, p.ten_phim, p.thoi_luong,
-                        p.nam, p.gioi_thieu, d.ten_dao_dien,
-                        GROUP_CONCAT(
-                            DISTINCT tl.ten_the_loai
-                            ORDER BY tl.ten_the_loai
-                            SEPARATOR ', '
-                        ) AS danh_sach_the_loai
-                    from phim p
-                    left join dao_dien d
-                        on p.dao_dien_id = d.id
-                    left join phim_the_loai ptl
-                        on p.id = ptl.phim_id
-                    LEFT JOIN the_loai tl 
-                        ON ptl.the_loai_id = tl.id    
-                    group by
-                        p.id,
-                        p.ten_phim,
-                        p.thoi_luong,
-                        p.nam,
-                        p.gioi_thieu,
-                        p.dao_dien_id,
-                        d.ten_dao_dien";
+            $sql = "select p.*, dd.ten_dao_dien, tl.ten_the_loai from phim p 
+                    join dao_dien dd on p.dao_dien_id = dd.id
+                    join phim_the_loai ptl on p.id = ptl.phim_id
+                    join the_loai tl on ptl.the_loai_id = tl.id";
             $ketQua = mysqli_query($conn, $sql);
 
-            if (!$ketQua) {
-                die("Lỗi truy vấn: " . mysqli_error($conn));
-            }
-            
+            // // Kiểm tra truy vấn
+            // if (!$ketQua){
+            //     die("Lỗi truy vấn: ". mysqli_error($conn));
+            // }
+
+            // // Kiểm tra số dòng được trả về
+            // echo "Số dòng dữ liệu: " . mysqli_num_rows($ketQua);
+
             while($row = mysqli_fetch_assoc($ketQua)){         
         ?>
         <tr>
             <td><?php echo $row['id'] ?></td>
-            <td><?php echo $row['ten_dang_nhap'] ?></td>
-            <td><?php echo $row['email'] ?></td>
-            <td><?php echo $row['so_dien_thoai'] ?></td>
+            <td><?php echo $row['ten_phim'] ?></td>
+            <td><?php echo $row['thoi_luong'] ?></td>
+            <td><?php echo $row['nam'] ?></td>
+             <td><?php echo $row['gioi_thieu'] ?></td>
+            <td><?php echo $row['ten_dao_dien'] ?></td>
+            <td><?php echo $row['ten_the_loai'] ?></td>
+            <td><?php echo $row['trailer'] ?></td>
+            <td><img src="<?php echo $row['poster'] ?>" alt=""></td>
             <td>
-                <a class='capnhat' href='index.php?trang=capnhattaikhoan&id=<?php echo $row['id']?>'>Cập nhật</a>
-                <a class='xoa' href='index.php?trang=xoataikhoan&id=<?php echo $row['id']?>'>Xóa</a>
+                <a href="index.php?trang=capnhattaikhoan&id=<?php echo $row['id'] ?>">Cập nhật</a>
+                <a class="xoa" href="index.php?trang=xoaphim&id=<?php echo $row['id'] ?>">Xóa</a>
             </td>
         </tr>
         <?php 
-             }
+            }
         ?>
     </table>
 </body>

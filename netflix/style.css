@@ -76,13 +76,19 @@ footer{
 
 .phim{
     width: 19%;
-    height: 20vh;
-
+    /* height: 20vh; */
+    
     img{
         width: 100%;
         border-radius: 20px;
-        height: 80%;
+        height: auto;
+        object-fit: cover;
+        display: block;
     }
+}
+
+.phim p{
+    margin: 0 0 10px 0;
 }
 
 .danh-sach-stickers{

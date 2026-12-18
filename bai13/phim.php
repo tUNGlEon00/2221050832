@@ -64,7 +64,7 @@
             <td><?php echo $row['ten_phim'] ?></td>
             <td><?php echo $row['thoi_luong'] ?></td>
             <td><?php echo $row['nam'] ?></td>
-             <td><?php echo $row['gioi_thieu'] ?></td>
+            <td><?php echo $row['gioi_thieu'] ?></td>
             <td><?php echo $row['ten_dao_dien'] ?></td>
             <td><?php echo $row['ten_the_loai'] ?></td>
             <td><?php echo $row['trailer'] ?></td>
